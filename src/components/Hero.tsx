@@ -35,7 +35,7 @@ export default function Hero() {
         />
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-[1500px] flex-1 flex-col justify-start px-5 pb-10 pt-24 sm:px-8 lg:px-[100px] lg:pb-14 lg:pt-[200px]">
+      <div className="relative mx-auto flex w-full max-w-[1500px] flex-1 flex-col justify-start px-5 pb-10 pt-16 sm:px-8 sm:pt-24 lg:px-[100px] lg:pb-14 lg:pt-32">
         <Reveal className="flex w-full max-w-[800px] flex-col gap-6 lg:gap-9">
           <div className="flex flex-col gap-4 lg:gap-5">
             <h1 className="text-balance text-3xl font-semibold leading-[1.3] text-[#191c1f] sm:text-4xl lg:text-[48px]">
