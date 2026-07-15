@@ -19,7 +19,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-surface pt-[72px] lg:pt-[100px]"
+      className="relative flex min-h-dvh flex-col overflow-hidden bg-surface pt-[72px] lg:pt-[100px]"
     >
       {/* Background globe */}
       <div
@@ -35,24 +35,24 @@ export default function Hero() {
         />
       </div>
 
-      <div className="relative mx-auto flex min-h-[calc(100dvh-100px)] max-w-[1500px] flex-col justify-center px-5 py-16 sm:px-8 lg:px-[140px] lg:py-24">
-        <Reveal className="flex w-full max-w-[600px] flex-col gap-8 lg:gap-[50px]">
-          <div className="flex flex-col gap-5 lg:gap-[26px]">
-            <h1 className="text-balance text-3xl font-semibold leading-[1.3] text-[#191c1f] sm:text-4xl lg:text-[36px]">
+      <div className="relative mx-auto flex w-full max-w-[1500px] flex-1 flex-col justify-start px-5 pb-10 pt-24 sm:px-8 lg:px-[100px] lg:pb-14 lg:pt-[200px]">
+        <Reveal className="flex w-full max-w-[800px] flex-col gap-6 lg:gap-9">
+          <div className="flex flex-col gap-4 lg:gap-5">
+            <h1 className="text-balance text-3xl font-semibold leading-[1.3] text-[#191c1f] sm:text-4xl lg:text-[48px]">
               Alchemi Ventures builds fintech, government, and supply chain
               platforms for overlooked markets.
             </h1>
-            <p className="text-pretty text-lg leading-[1.5] text-gray-1 lg:text-[20px]">
+            <p className="text-pretty text-base leading-[1.5] text-gray-1 lg:text-[18px]">
               Chemonics spent decades embedded in 160 countries, working
               directly alongside the institutions it serves. Alchemi channels
               that field experience into technology shaped by real conditions.
             </p>
           </div>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
-            <Button href="#partner" variant="primary" size="lg">
+            <Button href="#partner" variant="primary" size="md">
               Partner with Us
             </Button>
-            <Button href="#about" variant="outline" size="lg">
+            <Button href="#about" variant="outline" size="md">
               Our Approach
             </Button>
           </div>
@@ -60,7 +60,7 @@ export default function Hero() {
       </div>
 
       {/* Trust bar */}
-      <div className="relative mx-auto max-w-[1500px] px-5 pb-14 sm:px-8 lg:pb-[107px]">
+      <div className="relative mx-auto w-full max-w-[1500px] px-5 pb-10 sm:px-8 lg:px-[100px] lg:pb-16">
         <Reveal
           index={1}
           className="flex flex-wrap items-center justify-center gap-x-8 gap-y-6 sm:gap-x-12 lg:gap-x-[50px]"

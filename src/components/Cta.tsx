@@ -17,7 +17,7 @@ export default function Cta() {
 
       <div className="relative mx-auto flex max-w-[1500px] flex-col items-start gap-8 px-5 py-20 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-16 lg:px-[140px] lg:py-[130px]">
         <Reveal className="flex max-w-[600px] flex-col gap-4">
-          <h2 className="text-balance text-3xl font-bold leading-[1.15] text-ink sm:text-4xl lg:text-[48px]">
+          <h2 className="text-balance text-2xl font-bold leading-[1.2] text-ink sm:text-3xl lg:text-[32px]">
             Scale digital infrastructure in emerging markets.
           </h2>
           <p className="text-pretty text-lg leading-[1.5] text-slate lg:text-[20px]">
@@ -27,7 +27,7 @@ export default function Cta() {
         </Reveal>
         <Button
           href="mailto:hello@alchemiventures.ai"
-          size="lg"
+          size="md"
           className="shrink-0 bg-light-green text-ink shadow-sm hover:bg-light-green/90 hover:text-ink"
         >
           Partner with Us

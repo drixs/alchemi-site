@@ -28,7 +28,7 @@ export default function Faq() {
     <section id="faq" className="bg-mist">
       <div className="mx-auto flex max-w-[700px] flex-col gap-6 px-5 py-20 sm:px-8 lg:py-[100px]">
         <Reveal>
-          <h2 className="text-balance text-2xl font-semibold leading-[1.3] text-ink lg:text-[32px]">
+          <h2 className="text-balance text-xl font-semibold leading-[1.3] text-ink lg:text-[24px]">
             Frequently Asked Questions
           </h2>
         </Reveal>
@@ -42,12 +42,12 @@ export default function Faq() {
                 className="border-b-[0.5px] border-[#ddddde]"
               >
                 <Accordion.Header>
-                  <Accordion.Trigger className="group flex w-full items-center justify-between gap-8 py-6 text-left">
-                    <span className="text-pretty text-lg font-semibold leading-[1.2] text-dark-aqua lg:text-2xl">
+                  <Accordion.Trigger className="group flex w-full cursor-pointer items-center justify-between gap-8 py-6 text-left">
+                    <span className="text-pretty text-lg font-semibold leading-[1.2] text-dark-aqua transition-colors duration-200 group-hover:text-aqua lg:text-2xl">
                       {item.q}
                     </span>
                     <ChevronDown
-                      className="size-6 shrink-0 text-dark-aqua transition-transform duration-200 group-data-[state=open]:rotate-180"
+                      className="size-6 shrink-0 text-dark-aqua transition-transform duration-200 group-hover:text-aqua group-data-[state=open]:rotate-180"
                       aria-hidden
                     />
                   </Accordion.Trigger>

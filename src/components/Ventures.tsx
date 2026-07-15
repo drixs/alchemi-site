@@ -79,7 +79,7 @@ function VentureCard({ v, index }: { v: Venture; index: number }) {
     <Reveal index={index} className="h-full">
       <TiltCard
         className={cn(
-          "flex min-h-[320px] flex-col justify-between !rounded-[4px] p-8 lg:min-h-[371px]",
+          "flex min-h-[320px] flex-col justify-between !rounded-none p-8 lg:min-h-[371px]",
           v.bg,
           v.text,
         )}
@@ -94,7 +94,7 @@ function VentureCard({ v, index }: { v: Venture; index: number }) {
         />
 
         {/* Tagline */}
-        <p className="relative z-10 max-w-[52%] text-pretty text-base leading-[1.5] sm:text-lg">
+        <p className="relative z-10 max-w-[52%] text-pretty text-[14px] leading-[1.5]">
           {v.tagline}
         </p>
 
@@ -120,7 +120,7 @@ export default function Ventures() {
       {/* Header */}
       <div className="mx-auto flex max-w-[1500px] flex-col items-start gap-6 px-5 py-14 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-[100px] lg:py-[75px]">
         <Reveal className="flex max-w-[880px] flex-col gap-3">
-          <h2 className="text-balance text-3xl font-semibold leading-[1.3] text-ink lg:text-[36px]">
+          <h2 className="text-balance text-2xl font-semibold leading-[1.3] text-ink lg:text-[28px]">
             What we build and back.
           </h2>
           <p className="text-pretty text-lg leading-[1.5] text-slate lg:text-[20px]">
@@ -130,18 +130,18 @@ export default function Ventures() {
             in the markets they serve.
           </p>
         </Reveal>
-        <Button href="#partner" size="lg" className="shrink-0">
+        <Button href="#partner" size="md" className="shrink-0">
           Partner with Us
         </Button>
       </div>
 
-      {/* Grid */}
-      <div className="mx-auto max-w-[1500px] px-5 pb-16 sm:px-8 lg:px-[100px] lg:pb-[75px]">
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      {/* Grid — full-bleed up to a max, no gaps */}
+      <div className="mx-auto max-w-[1500px]">
+        <div className="grid grid-cols-1 sm:grid-cols-2">
           <VentureCard v={ventures[0]} index={0} />
           <VentureCard v={ventures[1]} index={1} />
         </div>
-        <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           <VentureCard v={ventures[2]} index={0} />
           <VentureCard v={ventures[3]} index={1} />
           <VentureCard v={ventures[4]} index={2} />

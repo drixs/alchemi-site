@@ -38,7 +38,7 @@ export default function Footer() {
         <div className="flex flex-col gap-12 lg:flex-row lg:gap-16">
           {/* Brand */}
           <div className="flex flex-col gap-6 lg:w-[355px]">
-            <Image src={logo} alt="Alchemi, a Chemonics company" className="h-16 w-auto lg:h-[77px]" />
+            <Image src={logo} alt="Alchemi, a Chemonics company" className="h-16 w-auto self-start lg:h-[77px]" />
             <p className="max-w-[280px] text-pretty text-lg leading-[1.65] text-gray-2">
               Empowering businesses with intelligent automation.
             </p>

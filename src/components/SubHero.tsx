@@ -52,7 +52,7 @@ export default function SubHero() {
 
       <div className="relative mx-auto flex max-w-[1100px] flex-col items-center gap-8 px-5 sm:px-8 lg:gap-[32px]">
         <Reveal className="flex flex-col items-center gap-4 text-center lg:gap-5">
-          <h2 className="text-balance text-3xl font-medium leading-[1.1] text-ink sm:text-4xl lg:text-[48px]">
+          <h2 className="text-balance text-2xl font-medium leading-[1.2] text-ink sm:text-3xl lg:text-[32px]">
             Built from{" "}
             <span className="font-bold">inside the problem</span>, not around it.
           </h2>

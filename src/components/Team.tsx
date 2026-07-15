@@ -19,7 +19,7 @@ export default function Team() {
     <section id="team" className="bg-mist">
       <div className="mx-auto flex max-w-[1500px] flex-col gap-12 px-5 py-20 sm:px-8 lg:gap-[50px] lg:px-[140px] lg:pb-[145px] lg:pt-[100px]">
         <Reveal className="flex flex-col gap-2.5 text-ink">
-          <h2 className="text-balance text-3xl font-semibold leading-[1.3] lg:text-[36px]">
+          <h2 className="text-balance text-2xl font-semibold leading-[1.3] lg:text-[28px]">
             Operators, Technologists, Investors
           </h2>
           <p className="text-pretty text-lg leading-[1.5] text-slate lg:text-[20px]">
@@ -31,12 +31,12 @@ export default function Team() {
         <ul className="grid grid-cols-2 gap-6 sm:gap-8 lg:grid-cols-4 lg:gap-10">
           {members.map((m, i) => (
             <Reveal as="li" key={m.name} index={i} className="flex flex-col gap-3">
-              <div className="overflow-hidden rounded-lg border border-rule bg-white">
+              <div className="overflow-hidden rounded-lg bg-white">
                 <Image
                   src={m.photo}
                   alt={`${m.name}, ${m.role}`}
                   loading="lazy"
-                  className="aspect-square h-auto w-full object-cover object-top"
+                  className="aspect-square h-auto w-full scale-[1.05] object-cover object-top"
                 />
               </div>
               <div className="flex flex-col text-ink">
