@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alchemi Globe — lines variant demo</title>
+<style>
+  body { margin: 0; display: grid; place-items: center; min-height: 100vh;
+         transition: background 0.3s; }
+  body.dark { background: #1e1e1e; }
+  body.light { background: #ffffff; }
+  .globe-wrap { width: min(80vmin, 640px); aspect-ratio: 1; }
+  #theme-toggle { position: fixed; top: 16px; right: 16px; padding: 8px 14px;
+    border: 1px solid #007468; border-radius: 999px; background: transparent;
+    color: #007468; font: 14px/1 system-ui; cursor: pointer; }
+</style>
+</head>
+<body class="light">
+<button id="theme-toggle">dark mode</button>
+<div class="globe-wrap" id="globe"></div>
+<script src="globe-lines.js"></script>
+<script>
+  var initial = new URLSearchParams(location.search).get('theme') === 'dark' ? 'dark' : 'light';
+  document.body.className = initial;
+  var globe = AlchemiGlobeLines(document.getElementById('globe'), {
+    texture: 'assets/map-texture-2k.png',
+    theme: initial
+  });
+  document.getElementById('theme-toggle').textContent = initial === 'dark' ? 'light mode' : 'dark mode';
+  var btn = document.getElementById('theme-toggle');
+  btn.addEventListener('click', function () {
+    var toLight = document.body.classList.contains('dark');
+    document.body.className = toLight ? 'light' : 'dark';
+    globe.setTheme(toLight ? 'light' : 'dark');
+    btn.textContent = toLight ? 'dark mode' : 'light mode';
+  });
+</script>
+</body>
+</html>

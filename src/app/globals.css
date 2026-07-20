@@ -20,6 +20,19 @@
   --color-rule: #d4dde5;
 
   --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+  /* Design Study #2 fonts (Figma): Montserrat body, Montserrat Alternates headings */
+  --font-mont: var(--font-montserrat), system-ui, sans-serif;
+  --font-alt: var(--font-montserrat-alt), var(--font-montserrat), system-ui, sans-serif;
+}
+
+/* next/font defines --font-montserrat(-alt) on the study2 wrapper, not :root.
+   Custom properties resolve var() at computed-value time per element, so the
+   :root-level @theme copies above compute to invalid there. Re-declare on the
+   wrapper, where the font variables actually exist, so descendants inherit
+   resolved values. */
+.study2-fonts {
+  --font-mont: var(--font-montserrat), system-ui, sans-serif;
+  --font-alt: var(--font-montserrat-alt), var(--font-montserrat), system-ui, sans-serif;
 }
 
 :root {
