@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "preview:sync": "node scripts/sync-globe-preview.mjs",
+    "predev": "npm run preview:sync",
     "dev": "next dev",
+    "prebuild": "npm run preview:sync",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

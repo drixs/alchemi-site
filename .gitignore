@@ -19,6 +19,7 @@
 
 # production
 /build
+/public/globe-embed/
 
 # misc
 .DS_Store

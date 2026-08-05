@@ -7,6 +7,14 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.join(__dirname),
   },
+  async rewrites() {
+    return [
+      {
+        source: "/globe-embed",
+        destination: "/globe-embed/index.html",
+      },
+    ];
+  },
 };
 
 export default nextConfig;
