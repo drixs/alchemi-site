@@ -185,7 +185,7 @@
     padding: 16px;
     border-radius: 12px;
     color: var(--aqua-dark);
-    background: rgba(245,247,249,.88);
+    background: rgba(245,247,249,.60);
     font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
   }
   .story-card__eyebrow {
@@ -316,9 +316,9 @@
       transform: none;
     }
     .cards-layer {
-      top: auto;
+      top: calc(var(--responsive-globe-top, 390px) + 112px);
       right: 20px;
-      bottom: 30px;
+      bottom: auto;
       left: 20px;
       width: auto;
     }
@@ -327,7 +327,6 @@
       width: 100%;
       gap: 12px;
       padding: 12px 13px 14px;
-      background: rgba(245,247,249,.91);
     }
     .story-card__eyebrow { font-size: 10px; }
     .story-card__stat { gap: 3px; }
@@ -341,7 +340,7 @@
   }
 
   @media (max-width: 520px) {
-    .story-stage { min-height: 720px; }
+    .story-stage { min-height: 760px; }
     .hero-copy h1 { font-size: clamp(31px, 9.6vw, 40px); }
     .hero-copy p { max-width: 380px; font-size: 14px; }
     .globe-shell {
@@ -350,7 +349,6 @@
       top: var(--responsive-globe-top, 390px);
     }
     .intro-grid { grid-template-columns: 1fr 1fr; }
-    .cards-layer { bottom: 14px; }
     .story-card { gap: 10px; padding: 10px 11px 12px; }
     .story-card__value { font-size: clamp(24px, 7vw, 30px); letter-spacing: -1px; }
     .story-card__label { font-size: 10px; }
@@ -527,13 +525,13 @@
     var tabletLayout = window.matchMedia('(max-width: 991px)');
     function positionResponsiveGlobe() {
       if (!tabletLayout.matches) {
-        globeShell.style.removeProperty('--responsive-globe-top');
+        storyStage.style.removeProperty('--responsive-globe-top');
         return;
       }
       var stageBounds = storyStage.getBoundingClientRect();
       var copyBounds = heroCopy.getBoundingClientRect();
       var top = Math.ceil(copyBounds.bottom - stageBounds.top + 24);
-      globeShell.style.setProperty('--responsive-globe-top', top + 'px');
+      storyStage.style.setProperty('--responsive-globe-top', top + 'px');
     }
 
     var heroCopyObserver = new ResizeObserver(positionResponsiveGlobe);
