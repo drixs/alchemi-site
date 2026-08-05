@@ -1,0 +1,33 @@
+{
+  "bridgeVersion": "3.6",
+  "kind": "google-docs-trusted-read-receipt",
+  "status": "complete",
+  "target": {
+    "documentId": "13ECjHzpC1friuyGf6lMIyZkRKYuKL6TTCKl-G2tbzIY",
+    "title": "Alchemi Site Refresh 2026 - QA Testing",
+    "revisionId": "AIroW36ZkI8ihPJ7zwnMHh2JajenLnzcBVrZiOAk9iq7JSvY3st4f-yWh-RjSyw-rnBJLlbFlAXPJk5y6w4eUU9K10mrMXddqoUH8NEooD4",
+    "documentUrl": "https://docs.google.com/document/d/13ECjHzpC1friuyGf6lMIyZkRKYuKL6TTCKl-G2tbzIY",
+    "selectedTabId": null
+  },
+  "dropdownMetadata": {
+    "status": "unavailable",
+    "resolvedTool": null,
+    "authoritative": false,
+    "count": 0
+  },
+  "controlAwareness": {
+    "hasProtectedControls": false,
+    "authoritativeDropdownCount": 0,
+    "opaqueControlCount": 0,
+    "affectedParagraphCount": 0,
+    "nativeElementCounts": {
+      "horizontalRule": 1,
+      "dateElement": 1,
+      "person": 1
+    },
+    "preservationRequired": false,
+    "recommendedBehavior": "No protected controls were detected in the scanned scope."
+  },
+  "warnings": [],
+  "error": null
+}

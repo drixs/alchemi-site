@@ -1,19 +1,638 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Alchemi Globe demo</title>
+<title>Alchemi — Featured markets globe prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  body { margin: 0; background: #fff; display: grid; place-items: center; min-height: 100vh; }
-  .globe-wrap { width: min(80vmin, 640px); aspect-ratio: 1; }
+  :root {
+    --ink: #10223f;
+    --copy: #3d4a56;
+    --aqua: #00a095;
+    --aqua-dark: #007468;
+    --lime: #d0dd27;
+    --surface: #f5f7f9;
+    --text-swap-dur: 150ms;
+    --text-swap-translate-y: 4px;
+    --text-swap-blur: 2px;
+    --text-swap-ease: ease-in-out;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: auto; }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, a { font: inherit; }
+
+  .prototype-nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 20;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(24px, 4vw, 64px);
+    background: linear-gradient(to bottom, rgba(245,247,249,.96), rgba(245,247,249,.72), transparent);
+    pointer-events: none;
+  }
+  .wordmark {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -.05em;
+  }
+  .wordmark small {
+    max-width: 92px;
+    font-size: 8px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .prototype-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--aqua-dark);
+  }
+
+  .story { position: relative; min-height: 450svh; }
+  .story-stage {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: 100svh;
+    min-height: 640px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 78% 45%, rgba(204,227,225,.35), transparent 34%),
+      var(--surface);
+  }
+  .story-track {
+    position: relative;
+    z-index: 1;
+    margin-top: -100svh;
+    pointer-events: none;
+  }
+  .story-stop { height: 100svh; }
+
+  .hero-copy {
+    position: absolute;
+    z-index: 5;
+    left: clamp(24px, 4vw, 64px);
+    top: 50%;
+    width: min(47vw, 650px);
+    transform: translateY(-44%);
+  }
+  .hero-copy h1 {
+    max-width: 640px;
+    margin: 0;
+    font-size: clamp(42px, 4.5vw, 68px);
+    font-weight: 560;
+    line-height: 1.08;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+  }
+  .hero-copy p {
+    max-width: 520px;
+    margin: 28px 0 0;
+    color: var(--copy);
+    font-size: clamp(17px, 1.45vw, 21px);
+    line-height: 1.48;
+  }
+  .hero-actions { display: flex; gap: 12px; margin-top: 34px; }
+  .hero-actions a {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 23px;
+    border-radius: 3px;
+    text-decoration: none;
+    font-weight: 650;
+  }
+  .hero-actions a:first-child { background: var(--aqua); color: white; }
+  .hero-actions a:last-child { border: 1px solid #a7b2b7; color: var(--ink); }
+
+  .globe-shell {
+    position: absolute;
+    z-index: 2;
+    width: clamp(720px, 76vw, 1120px);
+    aspect-ratio: 1;
+    right: clamp(-330px, -17vw, -150px);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .globe-wrap { width: 100%; height: 100%; }
+  .globe-wrap.is-webgl-fallback {
+    background: url("assets/globe-ref.svg") center / contain no-repeat;
+  }
+  .globe-hint {
+    position: absolute;
+    right: clamp(28px, 8vw, 120px);
+    bottom: 28px;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #687680;
+    font-size: 12px;
+  }
+  .globe-hint::before {
+    content: "↔";
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.76);
+  }
+
+  .cards-layer {
+    position: absolute;
+    z-index: 8;
+    top: clamp(104px, 13vh, 148px);
+    left: max(50%, 610px);
+    width: min(47vw, 680px);
+    pointer-events: none;
+  }
+  .card-slot { width: 100%; }
+  .intro-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 320px));
+    gap: 30px;
+  }
+  .market-card { width: 320px; }
+  .story-card {
+    position: relative;
+    display: flex;
+    width: 320px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 19px;
+    padding: 16px;
+    border-radius: 12px;
+    color: var(--aqua-dark);
+    background: rgba(245,247,249,.88);
+    font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
+  }
+  .story-card__eyebrow {
+    width: 100%;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .story-card__stat {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .story-card__value {
+    min-width: 100%;
+    margin: 0;
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.225;
+    letter-spacing: -2px;
+  }
+  .story-card__label {
+    width: 200px;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .story-card__support {
+    width: 100%;
+    margin: 0;
+    color: var(--aqua-dark);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .story-card__body {
+    width: 100%;
+    margin: 0;
+    color: #858b91;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.22;
+  }
+
+  .story-progress {
+    position: absolute;
+    z-index: 9;
+    right: clamp(22px, 3vw, 48px);
+    top: 50%;
+    display: grid;
+    gap: 9px;
+    transform: translateY(-50%);
+  }
+  .story-progress span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #bac4c8;
+    transition: height 220ms ease, background-color 220ms ease, border-radius 220ms ease;
+  }
+  .story-progress span.is-active {
+    height: 25px;
+    border-radius: 999px;
+    background: var(--aqua);
+  }
+
+  /* transitions.dev — Text states swap */
+  .t-text-swap {
+    display: inline-block;
+    transform: translateY(0);
+    filter: blur(0);
+    opacity: 1;
+    transition:
+      transform var(--text-swap-dur) var(--text-swap-ease),
+      filter    var(--text-swap-dur) var(--text-swap-ease),
+      opacity   var(--text-swap-dur) var(--text-swap-ease);
+    will-change: transform, filter, opacity;
+  }
+  .t-text-swap.is-exit {
+    transform: translateY(calc(var(--text-swap-translate-y) * -1));
+    filter: blur(var(--text-swap-blur));
+    opacity: 0;
+  }
+  .t-text-swap.is-enter-start {
+    transform: translateY(var(--text-swap-translate-y));
+    filter: blur(var(--text-swap-blur));
+    opacity: 0;
+    transition: none;
+  }
+
+  .after-story {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    min-height: 70svh;
+    place-items: center;
+    padding: 64px 24px;
+    background: #092f2d;
+    color: white;
+    text-align: center;
+  }
+  .after-story p { margin: 0; font-size: clamp(30px, 4vw, 58px); font-weight: 520; }
+
+  @media (max-width: 991px) {
+    .prototype-nav { height: 68px; padding: 0 20px; }
+    .wordmark { font-size: 23px; }
+    .prototype-label { display: none; }
+    .story-stage { min-height: 780px; }
+    .hero-copy {
+      left: 20px;
+      right: 20px;
+      top: 92px;
+      width: auto;
+      transform: none;
+    }
+    .hero-copy h1 { max-width: 620px; font-size: clamp(34px, 9.2vw, 50px); }
+    .hero-copy p { max-width: 520px; margin-top: 14px; font-size: 16px; }
+    .hero-actions { margin-top: 18px; }
+    .hero-actions a { min-height: 42px; padding: 0 18px; font-size: 14px; }
+    .globe-shell {
+      width: clamp(500px, 110vw, 740px);
+      right: clamp(-220px, -26vw, -110px);
+      top: var(--responsive-globe-top, 390px);
+      transform: none;
+    }
+    .cards-layer {
+      top: auto;
+      right: 20px;
+      bottom: 30px;
+      left: 20px;
+      width: auto;
+    }
+    .intro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .story-card {
+      width: 100%;
+      gap: 12px;
+      padding: 12px 13px 14px;
+      background: rgba(245,247,249,.91);
+    }
+    .story-card__eyebrow { font-size: 10px; }
+    .story-card__stat { gap: 3px; }
+    .story-card__value { font-size: clamp(30px, 5vw, 36px); letter-spacing: -1.5px; }
+    .story-card__label { width: min(100%, 200px); font-size: 12px; }
+    .story-card__support { font-size: 11px; }
+    .story-card__body { font-size: 11px; line-height: 1.3; }
+    .market-card { width: min(82vw, 320px); }
+    .story-progress { right: 10px; }
+    .globe-hint { right: 18px; bottom: 258px; font-size: 10px; }
+  }
+
+  @media (max-width: 520px) {
+    .story-stage { min-height: 720px; }
+    .hero-copy h1 { font-size: clamp(31px, 9.6vw, 40px); }
+    .hero-copy p { max-width: 380px; font-size: 14px; }
+    .globe-shell {
+      width: clamp(500px, 118vw, 560px);
+      right: clamp(-150px, -25vw, -82px);
+      top: var(--responsive-globe-top, 390px);
+    }
+    .intro-grid { grid-template-columns: 1fr 1fr; }
+    .cards-layer { bottom: 14px; }
+    .story-card { gap: 10px; padding: 10px 11px 12px; }
+    .story-card__value { font-size: clamp(24px, 7vw, 30px); letter-spacing: -1px; }
+    .story-card__label { font-size: 10px; }
+    .story-card__support, .story-card__body { font-size: 9px; }
+    .globe-hint { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .t-text-swap { transition: none !important; }
+    .story-progress span { transition: none; }
+  }
 </style>
 </head>
 <body>
-<div class="globe-wrap" id="globe"></div>
+  <header class="prototype-nav">
+    <div class="wordmark">alchemi <small>A Chemonics Company</small></div>
+    <div class="prototype-label">HTML interaction prototype</div>
+  </header>
+
+  <main>
+    <section class="story" id="market-story" aria-label="Featured Alchemi markets">
+      <div class="story-stage">
+        <div class="hero-copy">
+          <h1>The next wave of global growth must look different.</h1>
+          <p>Harnessing technology and capital to meet underserved customers at scale.</p>
+          <div class="hero-actions">
+            <a href="#after-story">Technology</a>
+            <a href="#after-story">Capital</a>
+          </div>
+        </div>
+
+        <div class="globe-shell">
+          <div class="globe-wrap" id="globe" role="img" aria-label="Interactive globe highlighting featured markets"></div>
+        </div>
+
+        <div class="cards-layer" data-state="intro">
+          <div class="card-slot t-text-swap" id="card-slot" aria-live="polite"></div>
+        </div>
+
+        <div class="story-progress" aria-hidden="true">
+          <span class="is-active"></span><span></span><span></span><span></span>
+        </div>
+        <div class="globe-hint">Drag to explore · Scroll for the story</div>
+      </div>
+
+      <div class="story-track" aria-hidden="true">
+        <div class="story-stop" data-stop="intro"></div>
+        <div class="story-stop" data-stop="philippines"></div>
+        <div class="story-stop" data-stop="zambia"></div>
+        <div class="story-stop" data-stop="jordan-drc"></div>
+      </div>
+    </section>
+
+    <section class="after-story" id="after-story">
+      <p>Three critical sectors,<br>built from the infrastructure up.</p>
+    </section>
+  </main>
+
 <script src="globe-base.js"></script>
 <script>
-  AlchemiGlobe(document.getElementById('globe'), { texture: 'assets/map-texture-2k.png' });
+  (function () {
+    var STATES = [
+      { id: 'intro', market: null },
+      { id: 'philippines', market: 'philippines' },
+      { id: 'zambia', market: 'zambia' },
+      { id: 'jordan-drc', market: 'jordan-drc' }
+    ];
+
+    var COPY = {
+      'global-access': {
+        eyebrow: 'Global • Financial Access',
+        stats: [
+          { value: '1.4B', label: 'adults remain unbanked' },
+          { value: '850M+', label: 'mobile money accounts across 90 countries' }
+        ],
+        body: 'The opportunity is making overlooked economic activity visible and usable.'
+      },
+      'global-divide': {
+        eyebrow: 'Global • Digital Divide',
+        stats: [
+          { value: '2.6B', label: 'people remain offline' },
+          { value: '94% vs. 23%', label: 'internet use in high- vs. low-income countries' }
+        ],
+        body: 'AI and digital infrastructure can either widen the gap — or help close it.'
+      },
+      philippines: {
+        eyebrow: 'Philippines • Fintech',
+        stats: [
+          { value: '50M', label: 'potential users' },
+          { value: 'Up to 60%', label: 'lower transaction costs' }
+        ],
+        body: 'Higala connects community and rural banks to real-time payment rails.'
+      },
+      zambia: {
+        eyebrow: 'Zambia • Supply Chain',
+        stats: [
+          { value: '99%', label: 'schedule adherence' },
+          { value: '650+', label: 'health facilities reached' }
+        ],
+        body: 'Last-mile optimization turns fragmented delivery into a data-driven system.'
+      },
+      'jordan-drc': {
+        eyebrow: 'Jordan / DRC • Decision Intelligence',
+        stats: [
+          { value: 'Digital tools', label: 'for public services' }
+        ],
+        support: 'Program monitoring and response',
+        body: 'Use dashboards and operating-system visuals to make the “insights layer” tangible.'
+      }
+    };
+
+    var story = document.getElementById('market-story');
+    var storyStage = document.querySelector('.story-stage');
+    var heroCopy = document.querySelector('.hero-copy');
+    var globeShell = document.querySelector('.globe-shell');
+    var globeElement = document.getElementById('globe');
+    var slot = document.getElementById('card-slot');
+    var cardsLayer = document.querySelector('.cards-layer');
+    var progressItems = Array.prototype.slice.call(document.querySelectorAll('.story-progress span'));
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var activeIndex = -1;
+    var storyVisible = true;
+    var hovered = false;
+    var idleTimer = 0;
+    var autoTimer = 0;
+    var swapTimer = 0;
+    var scrollFrame = 0;
+
+    function cardMarkup(card) {
+      var stats = card.stats.map(function (stat) {
+        return '<div class="story-card__stat">' +
+          '<p class="story-card__value">' + stat.value + '</p>' +
+          '<p class="story-card__label">' + stat.label + '</p>' +
+        '</div>';
+      }).join('');
+      return '<article class="story-card">' +
+        '<p class="story-card__eyebrow">' + card.eyebrow + '</p>' +
+        stats +
+        (card.support ? '<p class="story-card__support">' + card.support + '</p>' : '') +
+        '<p class="story-card__body">' + card.body + '</p>' +
+      '</article>';
+    }
+
+    function stateMarkup(index) {
+      if (index === 0) {
+        return '<div class="intro-grid">' +
+          cardMarkup(COPY['global-access']) +
+          cardMarkup(COPY['global-divide']) +
+        '</div>';
+      }
+      return '<div class="market-card">' + cardMarkup(COPY[STATES[index].id]) + '</div>';
+    }
+
+    function writeCard(index, immediate) {
+      clearTimeout(swapTimer);
+      if (immediate || reduced) {
+        slot.classList.remove('is-exit', 'is-enter-start');
+        slot.innerHTML = stateMarkup(index);
+        return;
+      }
+      var duration = parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue('--text-swap-dur')
+      ) || 150;
+      slot.classList.add('is-exit');
+      swapTimer = window.setTimeout(function () {
+        slot.innerHTML = stateMarkup(index);
+        slot.classList.remove('is-exit');
+        slot.classList.add('is-enter-start');
+        void slot.offsetHeight;
+        slot.classList.remove('is-enter-start');
+      }, duration);
+    }
+
+    var tabletLayout = window.matchMedia('(max-width: 991px)');
+    function positionResponsiveGlobe() {
+      if (!tabletLayout.matches) {
+        globeShell.style.removeProperty('--responsive-globe-top');
+        return;
+      }
+      var stageBounds = storyStage.getBoundingClientRect();
+      var copyBounds = heroCopy.getBoundingClientRect();
+      var top = Math.ceil(copyBounds.bottom - stageBounds.top + 24);
+      globeShell.style.setProperty('--responsive-globe-top', top + 'px');
+    }
+
+    var heroCopyObserver = new ResizeObserver(positionResponsiveGlobe);
+    heroCopyObserver.observe(heroCopy);
+    positionResponsiveGlobe();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(positionResponsiveGlobe);
+    }
+
+    var globe = AlchemiGlobe(globeElement, {
+      texture: 'assets/map-texture-4k.png',
+      marketMask: 'assets/market-mask-4k.png',
+      phi: 4.75,
+      tilt: -0.22,
+      speed: 0.10,
+      maxDpr: 2,
+      onHover: function (isHovered) {
+        hovered = isHovered;
+        if (hovered) cancelIdle();
+        else scheduleIdle();
+      },
+      onInteract: function () { cancelIdle(); },
+      onSnap: function (marketId) {
+        var index = STATES.findIndex(function (state) { return state.market === marketId; });
+        if (index > 0) setState(index, 'drag');
+      }
+    });
+
+    function cancelIdle() {
+      clearTimeout(idleTimer);
+      clearInterval(autoTimer);
+      idleTimer = 0;
+      autoTimer = 0;
+    }
+
+    function scheduleIdle() {
+      cancelIdle();
+      if (reduced || hovered || !storyVisible) return;
+      idleTimer = window.setTimeout(function () {
+        autoTimer = window.setInterval(function () {
+          setState((activeIndex + 1) % STATES.length, 'auto');
+        }, 5000);
+        setState((activeIndex + 1) % STATES.length, 'auto');
+      }, 5000);
+    }
+
+    function setState(nextIndex, source, immediate) {
+      nextIndex = Math.max(0, Math.min(STATES.length - 1, nextIndex));
+      if (nextIndex === activeIndex && !immediate) {
+        if (source !== 'auto') scheduleIdle();
+        return;
+      }
+      activeIndex = nextIndex;
+      var state = STATES[nextIndex];
+      cardsLayer.setAttribute('data-state', state.id);
+      progressItems.forEach(function (item, index) {
+        item.classList.toggle('is-active', index === nextIndex);
+      });
+      writeCard(nextIndex, !!immediate);
+      if (globe) {
+        globe.focusMarket(state.market, { duration: immediate ? 0 : 900 });
+        globe.setAutoSpin(!state.market);
+      }
+      if (source !== 'auto') scheduleIdle();
+    }
+
+    function indexFromScroll() {
+      var rect = story.getBoundingClientRect();
+      var travelled = Math.max(0, -rect.top);
+      return Math.min(STATES.length - 1, Math.floor((travelled + window.innerHeight * 0.52) / window.innerHeight));
+    }
+
+    function syncScroll() {
+      scrollFrame = 0;
+      var nextIndex = indexFromScroll();
+      if (nextIndex !== activeIndex) setState(nextIndex, 'scroll');
+      else scheduleIdle();
+    }
+
+    window.addEventListener('scroll', function () {
+      cancelIdle();
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(syncScroll);
+    }, { passive: true });
+    window.addEventListener('keydown', function () { cancelIdle(); scheduleIdle(); });
+    window.addEventListener('resize', function () {
+      cancelIdle();
+      positionResponsiveGlobe();
+      syncScroll();
+    }, { passive: true });
+
+    var storyObserver = new IntersectionObserver(function (entries) {
+      storyVisible = entries[0].isIntersecting;
+      if (storyVisible) scheduleIdle();
+      else cancelIdle();
+    }, { threshold: 0.04 });
+    storyObserver.observe(story);
+
+    setState(indexFromScroll(), 'init', true);
+  })();
 </script>
 </body>
 </html>

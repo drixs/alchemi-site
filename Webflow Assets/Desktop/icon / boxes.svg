@@ -1,0 +1,16 @@
+<svg width="178" height="170" viewBox="0 0 178 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g opacity="0.2">
+<path d="M24.75 107.667C22.2896 109.145 20.2527 111.233 18.8365 113.73C17.4203 116.226 16.6729 119.046 16.6666 121.917V148.917C16.6729 151.787 17.4203 154.607 18.8365 157.103C20.2527 159.6 22.2896 161.688 24.75 163.167L49.75 178.167C52.3422 179.724 55.3092 180.547 58.3333 180.547C61.3574 180.547 64.3244 179.724 66.9166 178.167L100 158.333V112.5L58.3333 87.5L24.75 107.667Z" stroke="#9CB92D" stroke-width="16.6667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M58.3477 137.5L18.8477 113.75" stroke="#9CB92D" stroke-width="16.6667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M58.3334 137.5L100 112.5" stroke="#9CB92D" stroke-width="16.6667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M58.3334 137.5V180.583" stroke="#9CB92D" stroke-width="16.6667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 112.5V158.333L133.083 178.167C135.676 179.724 138.643 180.547 141.667 180.547C144.691 180.547 147.658 179.724 150.25 178.167L175.25 163.167C177.71 161.688 179.747 159.6 181.163 157.103C182.58 154.607 183.327 151.787 183.333 148.917V121.917C183.327 119.046 182.58 116.226 181.163 113.73C179.747 111.233 177.71 109.145 175.25 107.667L141.667 87.5L100 112.5Z" stroke="#9CB92D" stroke-width="16.6667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M141.667 137.5L100 112.5" stroke="#9CB92D" stroke-width="16.6667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M141.667 137.5L181.167 113.75" stroke="#9CB92D" stroke-width="16.6667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M141.667 137.5V180.583" stroke="#9CB92D" stroke-width="16.6667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66.4167 36.8333C63.9564 38.3115 61.9194 40.4 60.5033 42.8965C59.0871 45.3931 58.3397 48.213 58.3334 51.0833L58.3334 87.5L100 112.5L141.667 87.5V51.0833C141.66 48.213 140.913 45.3931 139.497 42.8965C138.081 40.4 136.044 38.3115 133.583 36.8333L108.583 21.8333C105.991 20.2759 103.024 19.4531 100 19.4531C96.976 19.4531 94.0089 20.2759 91.4167 21.8333L66.4167 36.8333Z" stroke="#9CB92D" stroke-width="16.6667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100.014 66.666L60.5143 42.916" stroke="#9CB92D" stroke-width="16.6667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 66.666L139.5 42.916" stroke="#9CB92D" stroke-width="16.6667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 112.499V66.666" stroke="#9CB92D" stroke-width="16.6667" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

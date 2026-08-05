@@ -145,6 +145,7 @@
         u: u, v: v,
         lift: rnd() < 0.4 ? 1 + 0.04 + rnd() * 0.06 : 1 + rnd() * 0.015, // some sweep past the limb
         phase: rnd(),
+        tone: oi % 3,
         nodes: nodes
       });
     }
@@ -158,16 +159,24 @@
     var wrap = document.createElement('div');
     wrap.style.cssText = 'position:relative;width:100%;height:100%;';
     var canvas = document.createElement('canvas');
+    var glow = document.createElement('canvas');
     var overlay = document.createElement('canvas');
-    canvas.style.cssText = overlay.style.cssText =
+    canvas.style.cssText = glow.style.cssText = overlay.style.cssText =
       'position:absolute;inset:0;display:block;width:100%;height:100%;';
-    wrap.appendChild(canvas); wrap.appendChild(overlay);
+    glow.style.cssText += 'pointer-events:none;filter:blur(2px);';
+    wrap.appendChild(canvas); wrap.appendChild(glow); wrap.appendChild(overlay);
     container.appendChild(wrap);
 
-    var gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true });
+    var gl = canvas.getContext('webgl', {
+      alpha: true,
+      antialias: false,
+      premultipliedAlpha: true,
+      powerPreference: 'high-performance'
+    });
     if (!gl) { container.removeChild(wrap); return null; }
     gl.getExtension('OES_standard_derivatives');
-    var ctx = overlay.getContext('2d');
+    var glowCtx = glow.getContext('2d', { alpha: true, desynchronized: true });
+    var ctx = overlay.getContext('2d', { alpha: true, desynchronized: true });
 
     function sh(type, src) {
       var x = gl.createShader(type);
@@ -211,11 +220,18 @@
     };
     img.src = texURL;
 
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // 1.5x stays crisp at the intended Webflow sizes while drawing 44% fewer
+    // pixels than the former 2x cap on Retina displays. It remains tunable for
+    // unusually small or large placements.
+    var maxDpr = opts.maxDpr != null ? opts.maxDpr : 1.5;
+    var dpr = Math.min(window.devicePixelRatio || 1, Math.max(1, maxDpr));
     function resize() {
       var w = container.clientWidth, h = container.clientHeight || w;
-      canvas.width = overlay.width = Math.max(1, Math.round(w * dpr));
-      canvas.height = overlay.height = Math.max(1, Math.round(h * dpr));
+      var pw = Math.max(1, Math.round(w * dpr));
+      var ph = Math.max(1, Math.round(h * dpr));
+      if (canvas.width === pw && canvas.height === ph) return;
+      canvas.width = glow.width = overlay.width = pw;
+      canvas.height = glow.height = overlay.height = ph;
       gl.viewport(0, 0, canvas.width, canvas.height);
     }
     resize();
@@ -257,70 +273,165 @@
       out[0] = x; out[1] = ct * y + st * z; out[2] = -st * y + ct * z;
     }
 
-    var M = 96, tmp = [0, 0, 0];
+    var M = 96, TRAIL_BANDS = 8, tmp = [0, 0, 0];
+    var palettes = [
+      [[0, 160, 149], [156, 185, 45], [208, 221, 39]],
+      [[156, 185, 45], [208, 221, 39], [0, 160, 149]],
+      [[208, 221, 39], [0, 160, 149], [156, 185, 45]]
+    ];
+    // Reuse projection buffers instead of allocating ~1,200 point objects on
+    // every frame. Precomputed paint strings remove the remaining color churn.
+    var projected = [];
+    var paint = [[], []];
+    for (var pi = 0; pi < orbits.length; pi++) {
+      projected.push({
+        x: new Float32Array(M + 1),
+        y: new Float32Array(M + 1),
+        viz: new Uint8Array(M + 1)
+      });
+    }
+    for (var pt = 0; pt < 2; pt++) {
+      for (var pc = 0; pc < palettes.length; pc++) {
+        var palette = palettes[pc];
+        var end = palette[2];
+        var startMix = pt ? 0.50 : 0.58;
+        var trailStart = [
+          Math.round(palette[0][0] + (palette[1][0] - palette[0][0]) * startMix),
+          Math.round(palette[0][1] + (palette[1][1] - palette[0][1]) * startMix),
+          Math.round(palette[0][2] + (palette[1][2] - palette[0][2]) * startMix)
+        ];
+        var style = {
+          baseBloom: rgba(palette[1], pt ? 0.11 : 0.12),
+          base: rgba(palette[0], pt ? 0.60 : 0.62),
+          nodeBloom: rgba(palette[1], pt ? 0.18 : 0.24),
+          node: rgba(palette[1], 0.98),
+          bloom: [],
+          core: []
+        };
+        for (var pb = 0; pb < TRAIL_BANDS; pb++) {
+          var pk = (pb + 0.5) / TRAIL_BANDS;
+          var visibility = 0.32 + 0.68 * pk;
+          style.bloom.push(rgbaMix(trailStart, end, pk, (pt ? 0.24 : 0.28) * visibility));
+          style.core.push(rgbaMix(trailStart, end, pk, (pt ? 0.98 : 1) * visibility));
+        }
+        paint[pt].push(style);
+      }
+    }
+
     function drawLines(time) {
       var W = overlay.width, H = overlay.height, S = Math.min(W, H) * 0.5;
       var R = inset;
+      glowCtx.clearRect(0, 0, W, H);
       ctx.clearRect(0, 0, W, H);
-      ctx.lineCap = 'round';
-      var teal = '0,116,104'; // #007468
+      glowCtx.lineCap = ctx.lineCap = 'round';
+      glowCtx.lineJoin = ctx.lineJoin = 'round';
+      glowCtx.globalCompositeOperation = 'lighter';
+      ctx.globalCompositeOperation = 'source-over';
       var lw = Math.max(1, dpr);
       for (var oi = 0; oi < orbits.length; oi++) {
         var o = orbits[oi];
-        var pts = [];
+        var pts = projected[oi];
+        var styles = paint[theme][o.tone];
         for (var i = 0; i <= M; i++) {
           orbitPoint(o, i / M * 6.2831853, tmp);
           toView(tmp, tmp);
           var rho2 = tmp[0] * tmp[0] + tmp[1] * tmp[1];
-          pts.push({
-            x: W * 0.5 + tmp[0] * R * S,
-            y: H * 0.5 - tmp[1] * R * S,
-            viz: tmp[2] > 0 || rho2 > 1   // front of sphere, or past the limb — wraps, never flat
-          });
+          pts.x[i] = W * 0.5 + tmp[0] * R * S;
+          pts.y[i] = H * 0.5 - tmp[1] * R * S;
+          // Front of sphere, or past the limb — wraps, never flat.
+          pts.viz[i] = tmp[2] > 0 || rho2 > 1 ? 1 : 0;
         }
-        // thin smooth great circle, occluded where it passes behind the sphere
-        ctx.strokeStyle = 'rgba(' + teal + ',0.5)';
-        ctx.lineWidth = lw;
-        strokeRuns(pts);
-        // brighter dash flowing along the orbit
+
+        // Two inexpensive strokes approximate the old blur: a broad translucent
+        // bloom and a crisp core, both occluded behind the sphere.
+        glowCtx.strokeStyle = styles.baseBloom;
+        glowCtx.lineWidth = lw * (theme ? 4.5 : 4);
+        strokeRuns(pts, glowCtx);
+        ctx.strokeStyle = styles.base;
+        ctx.lineWidth = lw * 1.2;
+        strokeRuns(pts, ctx);
+
+        // A small set of bands replaces dozens of individual segment strokes.
+        // Band width follows a thin -> thick -> thin sine envelope while color
+        // and luminance still advance linearly along the moving trail.
         var head = ((time / 1000 * 0.1) + o.phase) % 1;
-        var span = 0.16, tail = head - span;
+        var span = 0.22, tail = head - span;
         var j0 = Math.ceil(tail * M), j1 = Math.floor(head * M);
-        ctx.lineWidth = lw * 1.3;
-        for (var j = j0; j < j1; j++) {
-          var A = pts[(j + M) % M], B = pts[(j + 1 + M) % M];
-          if (!A.viz || !B.viz) continue;
-          var k = (j / M - tail) / span;
-          ctx.strokeStyle = 'rgba(' + teal + ',' + (0.85 * k * k).toFixed(3) + ')';
-          ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
-        }
+        paintTrail(pts, j0, j1, styles, lw);
+
         // circular nodes pinned to this orbit
         for (var ni = 0; ni < o.nodes.length; ni++) {
           orbitPoint(o, o.nodes[ni], tmp);
           toView(tmp, tmp);
           if (tmp[2] <= 0 && tmp[0] * tmp[0] + tmp[1] * tmp[1] < 1) continue;
-          var np = { x: W * 0.5 + tmp[0] * R * S, y: H * 0.5 - tmp[1] * R * S };
-          mark(np, 5 * dpr, 0.12);
-          mark(np, 2.6 * dpr, 0.9);
+          var nx = W * 0.5 + tmp[0] * R * S;
+          var ny = H * 0.5 - tmp[1] * R * S;
+          mark(glowCtx, nx, ny, 5.5 * dpr, styles.nodeBloom);
+          mark(ctx, nx, ny, 2.6 * dpr, styles.node);
         }
       }
-      function strokeRuns(pts) {
+
+      function paintTrail(pts, j0, j1, styles, width) {
+        var count = Math.max(1, j1 - j0);
+        for (var pass = 0; pass < 2; pass++) {
+          var painter = pass === 0 ? glowCtx : ctx;
+          var widths = pass === 0 ? (theme ? 7 : 6.2) : (theme ? 3.2 : 2.8);
+          var colors = pass === 0 ? styles.bloom : styles.core;
+          for (var band = 0; band < TRAIL_BANDS; band++) {
+            var from = j0 + Math.floor(count * band / TRAIL_BANDS);
+            var to = j0 + Math.floor(count * (band + 1) / TRAIL_BANDS);
+            if (to <= from) continue;
+            var k = (band + 0.5) / TRAIL_BANDS;
+            var taper = 0.18 + 0.82 * Math.sin(Math.PI * k);
+            painter.lineWidth = width * widths * taper;
+            painter.strokeStyle = colors[band];
+            strokeBand(pts, from, to, painter);
+          }
+        }
+      }
+
+      function strokeRuns(pts, painter) {
         var open = false;
-        ctx.beginPath();
+        painter.beginPath();
         for (var i = 0; i <= M; i++) {
-          if (pts[i].viz) {
-            if (!open) { ctx.moveTo(pts[i].x, pts[i].y); open = true; }
-            else ctx.lineTo(pts[i].x, pts[i].y);
+          if (pts.viz[i]) {
+            if (!open) { painter.moveTo(pts.x[i], pts.y[i]); open = true; }
+            else painter.lineTo(pts.x[i], pts.y[i]);
           } else open = false;
         }
-        ctx.stroke();
+        painter.stroke();
       }
-      function mark(p, r, alpha) {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r, 0, 6.2832);
-        ctx.fillStyle = 'rgba(' + teal + ',' + alpha.toFixed(3) + ')';
-        ctx.fill();
+
+      function strokeBand(pts, from, to, painter) {
+        var open = false;
+        painter.beginPath();
+        for (var j = from; j <= to; j++) {
+          var i = ((j % M) + M) % M;
+          if (pts.viz[i]) {
+            if (!open) { painter.moveTo(pts.x[i], pts.y[i]); open = true; }
+            else painter.lineTo(pts.x[i], pts.y[i]);
+          } else open = false;
+        }
+        painter.stroke();
       }
+
+      function mark(painter, x, y, r, color) {
+        painter.beginPath();
+        painter.arc(x, y, r, 0, 6.2832);
+        painter.fillStyle = color;
+        painter.fill();
+      }
+    }
+
+    function rgba(color, alpha) {
+      return 'rgba(' + color[0] + ',' + color[1] + ',' + color[2] + ',' + alpha.toFixed(3) + ')';
+    }
+    function rgbaMix(from, to, amount, alpha) {
+      return rgba([
+        Math.round(from[0] + (to[0] - from[0]) * amount),
+        Math.round(from[1] + (to[1] - from[1]) * amount),
+        Math.round(from[2] + (to[2] - from[2]) * amount)
+      ], alpha);
     }
 
     var last = 0, raf = 0, destroyed = false;

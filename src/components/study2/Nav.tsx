@@ -1,11 +1,24 @@
 /* eslint-disable @next/next/no-img-element */
-const LINKS = ["Who We Are", "What We Build", "The Thesis", "Ventures", "Careers"];
+import { cn } from "@/lib/cn";
 
-export default function Nav() {
+const LINKS = [
+  { label: "Who We Are", href: "/about" },
+  { label: "What We Build", href: "#" },
+  { label: "The Thesis", href: "#" },
+  { label: "Ventures", href: "#" },
+  { label: "Careers", href: "#" },
+];
+
+type NavProps = {
+  /** label of the link for the current page — dims the others (per Figma) */
+  active?: string;
+};
+
+export default function Nav({ active }: NavProps) {
   return (
     <header className="sticky top-0 z-50 border-b border-rule/50 bg-surface/90 backdrop-blur">
       <div className="mx-auto flex h-[66px] w-full max-w-[1350px] items-center justify-between px-6 md:px-10">
-        <a href="#" className="shrink-0">
+        <a href="/design-study-2" className="shrink-0">
           <img
             src="/assets/alchemi-logo-nav.png"
             alt="Alchemi — A Chemonics Company"
@@ -13,11 +26,19 @@ export default function Nav() {
           />
         </a>
 
-        {/* desktop nav */}
-        <nav className="hidden items-center gap-5 md:flex lg:gap-8">
+        {/* desktop nav — lg+: five links + CTA don't fit at tablet widths */}
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-8">
           {LINKS.map((l) => (
-            <a key={l} href="#" className="text-sm font-medium text-ink hover:text-dark-aqua">
-              {l}
+            <a
+              key={l.label}
+              href={l.href}
+              aria-current={active === l.label ? "page" : undefined}
+              className={cn(
+                "text-sm font-medium hover:text-dark-aqua",
+                active && active !== l.label ? "text-gray-2" : "text-ink",
+              )}
+            >
+              {l.label}
             </a>
           ))}
           <a
@@ -29,7 +50,7 @@ export default function Nav() {
         </nav>
 
         {/* mobile: disclosure menu (works without JS) */}
-        <details className="group relative md:hidden">
+        <details className="group relative lg:hidden">
           <summary className="flex size-10 cursor-pointer list-none items-center justify-center rounded-lg text-ink [&::-webkit-details-marker]:hidden">
             <span className="sr-only">Menu</span>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -39,11 +60,15 @@ export default function Nav() {
           <div className="absolute right-0 top-12 w-56 rounded-xl border border-rule bg-white p-2 shadow-lg">
             {LINKS.map((l) => (
               <a
-                key={l}
-                href="#"
-                className="block rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-mist"
+                key={l.label}
+                href={l.href}
+                aria-current={active === l.label ? "page" : undefined}
+                className={cn(
+                  "block rounded-lg px-3 py-2 text-sm font-medium hover:bg-mist",
+                  active === l.label ? "text-dark-aqua" : "text-ink",
+                )}
               >
-                {l}
+                {l.label}
               </a>
             ))}
             <a

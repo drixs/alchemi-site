@@ -1,0 +1,61 @@
+{
+  "bridgeVersion": "3.6",
+  "kind": "google-docs-trusted-read",
+  "status": "complete",
+  "outputDir": "/Users/drix/Projects/nmblr/Alchemi/bridge/trusted-read-security-a11y-20260728",
+  "target": {
+    "documentId": "13ECjHzpC1friuyGf6lMIyZkRKYuKL6TTCKl-G2tbzIY",
+    "title": "Alchemi Site Refresh 2026 - QA Testing",
+    "revisionId": "AIroW34zVZY5gzxWrncf-JhvIqZAb9R7JAIbboY0rVvHvCuXbTOWkWovnxkBETmxTQA8IiFN0X4_ihfa1WlYxDuro4JdcoM_C_ReKcX8MBI",
+    "documentUrl": "https://docs.google.com/document/d/13ECjHzpC1friuyGf6lMIyZkRKYuKL6TTCKl-G2tbzIY",
+    "selectedTabId": null
+  },
+  "dropdownMetadata": {
+    "status": "unavailable",
+    "resolvedTool": null,
+    "authoritative": false,
+    "count": 0
+  },
+  "controlAwareness": {
+    "hasProtectedControls": false,
+    "authoritativeDropdownCount": 0,
+    "opaqueControlCount": 0,
+    "affectedParagraphCount": 0,
+    "nativeElementCounts": {
+      "horizontalRule": 1,
+      "dateElement": 1,
+      "person": 1
+    },
+    "preservationRequired": false,
+    "recommendedBehavior": "No protected controls were detected in the scanned scope."
+  },
+  "warnings": [],
+  "files": {
+    "document_result": {
+      "path": "/Users/drix/Projects/nmblr/Alchemi/bridge/trusted-read-security-a11y-20260728/document-result.json",
+      "bytes": 663415,
+      "sha256": "50e691fb3c7b6d01db01b62b932b69c6936187ecac49d43a2d59e761cb213455"
+    },
+    "control_inventory": {
+      "path": "/Users/drix/Projects/nmblr/Alchemi/bridge/trusted-read-security-a11y-20260728/control-inventory.json",
+      "bytes": 3288,
+      "sha256": "1b7f964e0910755f6e1db14b284e54529489fa7808968ee9ebf4414aa7b62927"
+    },
+    "document_outline": {
+      "path": "/Users/drix/Projects/nmblr/Alchemi/bridge/trusted-read-security-a11y-20260728/document-outline.json",
+      "bytes": 140000,
+      "sha256": "fce3e56c759aab8f1cef378462dcd4dbcf5b489e9fe8b1d6cb4e9114be54fe27"
+    },
+    "document_text": {
+      "path": "/Users/drix/Projects/nmblr/Alchemi/bridge/trusted-read-security-a11y-20260728/document-text.md",
+      "bytes": 26075,
+      "sha256": "966d17b77e188ba8a915b742c98a3f53c2e1f6891d0a59ad61ab0efea918f90c"
+    },
+    "receipt": {
+      "path": "/Users/drix/Projects/nmblr/Alchemi/bridge/trusted-read-security-a11y-20260728/receipt.json",
+      "bytes": 1048,
+      "sha256": "bdf708704844131847628574769ad4334a2ea00ef39b1fb94686fca299fe5a36"
+    }
+  },
+  "error": null
+}

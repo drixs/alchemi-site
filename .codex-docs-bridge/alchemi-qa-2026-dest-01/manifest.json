@@ -1,0 +1,57 @@
+{
+  "bridgeVersion": "3.6",
+  "kind": "google-docs-trusted-read",
+  "status": "complete",
+  "outputDir": "/Users/drix/Projects/nmblr/Alchemi/.codex-docs-bridge/alchemi-qa-2026-dest-01",
+  "target": {
+    "documentId": "1G88yh7tYZn_op16DnhCPyfi3xL51X2XNhpDMvHe5bS0",
+    "title": "Alchemi Site Refresh 2026 - QA Testing",
+    "revisionId": "AIroW37pU8Rqe2Ytq9uXGSqUE5KJL59Zcvvg7GEiab4FKIa1L-AI2JGwQtCaxfuxNs4J_ShRj6YdOLmf62JQk9gp7mbTHliUo9esTdbRhGY",
+    "documentUrl": "https://docs.google.com/document/d/1G88yh7tYZn_op16DnhCPyfi3xL51X2XNhpDMvHe5bS0",
+    "selectedTabId": null
+  },
+  "dropdownMetadata": {
+    "status": "unavailable",
+    "resolvedTool": null,
+    "authoritative": false,
+    "count": 0
+  },
+  "controlAwareness": {
+    "hasProtectedControls": false,
+    "authoritativeDropdownCount": 0,
+    "opaqueControlCount": 0,
+    "affectedParagraphCount": 0,
+    "nativeElementCounts": {},
+    "preservationRequired": false,
+    "recommendedBehavior": "No protected controls were detected in the scanned scope."
+  },
+  "warnings": [],
+  "files": {
+    "document_result": {
+      "path": "/Users/drix/Projects/nmblr/Alchemi/.codex-docs-bridge/alchemi-qa-2026-dest-01/document-result.json",
+      "bytes": 1390629,
+      "sha256": "8a9809a6a639535da08b49e8b18bf06c93aa458d753ebd15f177bd166133875d"
+    },
+    "control_inventory": {
+      "path": "/Users/drix/Projects/nmblr/Alchemi/.codex-docs-bridge/alchemi-qa-2026-dest-01/control-inventory.json",
+      "bytes": 1043,
+      "sha256": "25ac318b744dadca460ecd5dc9317872e24e5e277763d98277ea9e0cf8f6d0f0"
+    },
+    "document_outline": {
+      "path": "/Users/drix/Projects/nmblr/Alchemi/.codex-docs-bridge/alchemi-qa-2026-dest-01/document-outline.json",
+      "bytes": 163059,
+      "sha256": "6311523180424b5ca23200759a6a2a07bb75b52b5556389133a2b5b5fd9f7a94"
+    },
+    "document_text": {
+      "path": "/Users/drix/Projects/nmblr/Alchemi/.codex-docs-bridge/alchemi-qa-2026-dest-01/document-text.md",
+      "bytes": 28042,
+      "sha256": "67ae9c13d854daa7f4f179003827d3665179c36d935ae73a35b3621d7a0e5fde"
+    },
+    "receipt": {
+      "path": "/Users/drix/Projects/nmblr/Alchemi/.codex-docs-bridge/alchemi-qa-2026-dest-01/receipt.json",
+      "bytes": 974,
+      "sha256": "d5d4a2ac5c8e2e7b9091a55a5a729a94f61c26508321a27321f28f1b1563de77"
+    }
+  },
+  "error": null
+}

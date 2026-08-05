@@ -1,0 +1,26 @@
+{
+  "bridgeVersion": "3.6",
+  "kind": "google-docs-trusted-read",
+  "status": "failed",
+  "outputDir": "/Users/drix/Projects/nmblr/Alchemi/.codex-docs-bridge/trusted-read-01",
+  "target": {
+    "documentId": "1Q2GrBMXt2f1tq3OSWF80qSz0zkiAzwRrnMfFoZ9wbos",
+    "documentUrl": null,
+    "selectedTabId": null
+  },
+  "dropdownMetadata": null,
+  "controlAwareness": null,
+  "warnings": [],
+  "files": {
+    "receipt": {
+      "path": "/Users/drix/Projects/nmblr/Alchemi/.codex-docs-bridge/trusted-read-01/receipt.json",
+      "bytes": 429,
+      "sha256": "cb9f4b155f2dea5d36c8f7c339f178364bdd47eda2ece1274c11d0e3fd161a6c"
+    }
+  },
+  "error": {
+    "name": "TrustedReadError",
+    "message": "Connector returned isError=true",
+    "operation": null
+  }
+}

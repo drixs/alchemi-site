@@ -1,0 +1,18 @@
+{
+  "bridgeVersion": "3.6",
+  "kind": "google-docs-trusted-read-receipt",
+  "status": "failed",
+  "target": {
+    "documentId": "1Q2GrBMXt2f1tq3OSWF80qSz0zkiAzwRrnMfFoZ9wbos",
+    "documentUrl": null,
+    "selectedTabId": null
+  },
+  "dropdownMetadata": null,
+  "controlAwareness": null,
+  "warnings": [],
+  "error": {
+    "name": "TrustedReadError",
+    "message": "Connector returned isError=true",
+    "operation": null
+  }
+}

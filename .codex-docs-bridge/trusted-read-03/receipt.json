@@ -1,0 +1,29 @@
+{
+  "bridgeVersion": "3.6",
+  "kind": "google-docs-trusted-read-receipt",
+  "status": "complete",
+  "target": {
+    "documentId": "1Q2GrBMXt2f1tq3OSWF80qSz0zkiAzwRrnMfFoZ9wbos",
+    "title": "Alchemi Site Refresh — QA Testing Template",
+    "revisionId": "AIroW37EGNPo59QY1kUuovgiRfZoDN9ZE0aroInks3eB0itT0FkAuV_l7bcqm9aa1jJFQlUK7nsEF6m4jcRpB9W5MCBLLaqElzSshwmXIOA",
+    "documentUrl": "https://docs.google.com/document/d/1Q2GrBMXt2f1tq3OSWF80qSz0zkiAzwRrnMfFoZ9wbos",
+    "selectedTabId": null
+  },
+  "dropdownMetadata": {
+    "status": "unavailable",
+    "resolvedTool": null,
+    "authoritative": false,
+    "count": 0
+  },
+  "controlAwareness": {
+    "hasProtectedControls": false,
+    "authoritativeDropdownCount": 0,
+    "opaqueControlCount": 0,
+    "affectedParagraphCount": 0,
+    "nativeElementCounts": {},
+    "preservationRequired": false,
+    "recommendedBehavior": "No protected controls were detected in the scanned scope."
+  },
+  "warnings": [],
+  "error": null
+}

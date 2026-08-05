@@ -1,0 +1,29 @@
+{
+  "bridgeVersion": "3.6",
+  "kind": "google-docs-trusted-read-receipt",
+  "status": "complete",
+  "target": {
+    "documentId": "1Q2GrBMXt2f1tq3OSWF80qSz0zkiAzwRrnMfFoZ9wbos",
+    "title": "Copy of GEC Website QA Testing",
+    "revisionId": "AIroW37PZMZ91a0Iz0COj28-dzda0UCwTE2p2-cUHC-zmMJfVsLo2G8KGfBPxbEJ2ar5TQkSw6lhfgly48hkpwFAs4T19eramqw3nzeR7HY",
+    "documentUrl": "https://docs.google.com/document/d/1Q2GrBMXt2f1tq3OSWF80qSz0zkiAzwRrnMfFoZ9wbos",
+    "selectedTabId": null
+  },
+  "dropdownMetadata": {
+    "status": "unavailable",
+    "resolvedTool": null,
+    "authoritative": false,
+    "count": 0
+  },
+  "controlAwareness": {
+    "hasProtectedControls": false,
+    "authoritativeDropdownCount": 0,
+    "opaqueControlCount": 0,
+    "affectedParagraphCount": 0,
+    "nativeElementCounts": {},
+    "preservationRequired": false,
+    "recommendedBehavior": "No protected controls were detected in the scanned scope."
+  },
+  "warnings": [],
+  "error": null
+}

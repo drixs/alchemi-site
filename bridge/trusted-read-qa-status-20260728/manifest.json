@@ -1,0 +1,61 @@
+{
+  "bridgeVersion": "3.6",
+  "kind": "google-docs-trusted-read",
+  "status": "complete",
+  "outputDir": "/Users/drix/Projects/nmblr/Alchemi/bridge/trusted-read-qa-status-20260728",
+  "target": {
+    "documentId": "13ECjHzpC1friuyGf6lMIyZkRKYuKL6TTCKl-G2tbzIY",
+    "title": "Alchemi Site Refresh 2026 - QA Testing",
+    "revisionId": "AIroW36ZkI8ihPJ7zwnMHh2JajenLnzcBVrZiOAk9iq7JSvY3st4f-yWh-RjSyw-rnBJLlbFlAXPJk5y6w4eUU9K10mrMXddqoUH8NEooD4",
+    "documentUrl": "https://docs.google.com/document/d/13ECjHzpC1friuyGf6lMIyZkRKYuKL6TTCKl-G2tbzIY",
+    "selectedTabId": null
+  },
+  "dropdownMetadata": {
+    "status": "unavailable",
+    "resolvedTool": null,
+    "authoritative": false,
+    "count": 0
+  },
+  "controlAwareness": {
+    "hasProtectedControls": false,
+    "authoritativeDropdownCount": 0,
+    "opaqueControlCount": 0,
+    "affectedParagraphCount": 0,
+    "nativeElementCounts": {
+      "horizontalRule": 1,
+      "dateElement": 1,
+      "person": 1
+    },
+    "preservationRequired": false,
+    "recommendedBehavior": "No protected controls were detected in the scanned scope."
+  },
+  "warnings": [],
+  "files": {
+    "document_result": {
+      "path": "/Users/drix/Projects/nmblr/Alchemi/bridge/trusted-read-qa-status-20260728/document-result.json",
+      "bytes": 663415,
+      "sha256": "fbf160b58912d87bfe32f11f6b3c5e72e9363ee4768532529f4b108db9828e69"
+    },
+    "control_inventory": {
+      "path": "/Users/drix/Projects/nmblr/Alchemi/bridge/trusted-read-qa-status-20260728/control-inventory.json",
+      "bytes": 3288,
+      "sha256": "cfa71db8cad68c2fd86ab71f6b350e3487308c0900783d10d3e748aea9feedc4"
+    },
+    "document_outline": {
+      "path": "/Users/drix/Projects/nmblr/Alchemi/bridge/trusted-read-qa-status-20260728/document-outline.json",
+      "bytes": 140000,
+      "sha256": "84e183400acceed0b5e115ed3117a2f3cfc01b33aacda1ed74f73263f6370793"
+    },
+    "document_text": {
+      "path": "/Users/drix/Projects/nmblr/Alchemi/bridge/trusted-read-qa-status-20260728/document-text.md",
+      "bytes": 26075,
+      "sha256": "ebf911b3253d8295d652b93807e9e006a917c02a2cdeabe3aa3e0d742681432e"
+    },
+    "receipt": {
+      "path": "/Users/drix/Projects/nmblr/Alchemi/bridge/trusted-read-qa-status-20260728/receipt.json",
+      "bytes": 1048,
+      "sha256": "767743d5ef3c57b065872fa2926fb6344b1498763c5a2eefccf89402ddf48d19"
+    }
+  },
+  "error": null
+}

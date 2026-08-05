@@ -4,7 +4,7 @@ Spinning 3D globes rendering the Alchemi world map (Figma "2026 - Alchemi Site R
 
 - **`globe-base.js`** — light, solid-fill continents (Figma nodes 146-9772 / 146-7249). Global `AlchemiGlobe`.
 - **`globe-lines.js`** — dot-matrix sphere + animated connection arcs ("Globe with Overlaying Lines", node 347-10385). Dots come from the same texture used as a land mask, halftone-style: per-dot size hash + coastline shrink (land-coverage sampling), matching the Figma dot texture. Larger hub markers sit at arc endpoints. Arcs are a 2D-canvas overlay with a flowing "comet" dash (reference: react-globe.gl airline-routes example). Global `AlchemiGlobeLines`. Chosen over globe.gl (~506 KB gzip incl. three.js) to stay embeddable: this whole variant is ~9.4 KB minified.
-- Dot/arc/marker color is exactly `#007468` — the `--alchemi-dark-aqua` Figma variable — in **both** themes. `theme: 'dark' | 'light'` switches only the sphere/background tone (`#232626` vs `#F5F7F9`); runtime switch via `setTheme()`. The demo (`index-lines.html`) has a page toggle button and accepts `?theme=dark`.
+- The overlaying arcs rotate through the Alchemi greens `#D0DD27`, `#00A095`, and `#9CB92D`. Active trails transition linearly between those colors with a restrained bloom. `theme: 'dark' | 'light'` switches the sphere/background tone (`#232626` vs `#F5F7F9`) and tunes glow intensity; runtime switch via `setTheme()`. The demo (`index-lines.html`) has a page toggle button and accepts `?theme=dark`.
 
 Both variants default to **tilt −0.8 rad / phi 4.75** — pose fitted against the Figma globe render by land-mask grid search. Only phi auto-spins; drag rotates freely on both axes (horizontal → longitude, vertical → latitude, tilt clamped ±1.5 rad), with inertia. Auto-spin pauses while dragging and eases back in ~2 s after release (user-confirmed default).
 
@@ -47,7 +47,7 @@ The shader inverts this mapping at render time, so the texture is the flat map a
 </script>
 ```
 
-`AlchemiGlobeLines` takes the same options plus `theme` (`'dark'` default / `'light'`), `dotStep` (dot pitch in radians, default 0.024) and `arcs` — an array of `[from, to]` pairs, each a city key (`manila, sf, ny, london, dubai, singapore, tokyo, sydney, frankfurt, saopaulo, nairobi, toronto`) or a raw `[lat, lon]` array. Default set is a Manila-centric network (the Figma frame shows abstract sweeps, no explicit routes). Returns `{ destroy, setSpeed, setTheme }`.
+`AlchemiGlobeLines` takes the same options plus `theme` (`'dark'` default / `'light'`), `dotStep` (dot pitch in radians, default 0.024), `maxDpr` (render-density cap, default 1.5 for Webflow performance), and `arcs` — an array of `[from, to]` pairs, each a city key (`manila, sf, ny, london, dubai, singapore, tokyo, sydney, frankfurt, saopaulo, nairobi, toronto`) or a raw `[lat, lon]` array. Default set is a Manila-centric network (the Figma frame shows abstract sweeps, no explicit routes). Returns `{ destroy, setSpeed, setTheme }`.
 
 Note: the texture must be served with CORS headers (WebGL requirement). Webflow's asset CDN and any real host do this; a bare `python3 -m http.server` works same-origin only — don't load the demo from `file://`.
 
